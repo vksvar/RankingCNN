@@ -1,0 +1,12 @@
+function J = dehazeFromRanking(I, hazeScore)
+
+% Normalize haze score
+t = exp(-hazeScore);
+t = max(t,0.1);
+
+A = max(I,[],[1 2]); % atmospheric light
+
+J = (I - A) ./ t + A;
+J = max(min(J,1),0);
+
+end

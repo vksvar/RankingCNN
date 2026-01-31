@@ -1,0 +1,9 @@
+function [loss, gradients] = modelGradients(net, dlA, dlB, label)
+
+scoreA = forward(net, dlA);
+scoreB = forward(net, dlB);
+
+loss = rankingLoss(scoreA, scoreB, label);
+gradients = dlgradient(loss, net.Learnables);
+
+end

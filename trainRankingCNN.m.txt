@@ -1,0 +1,19 @@
+net = rankingCNNLayers();
+learnRate = 1e-4;
+numEpochs = 20;
+
+for epoch = 1:numEpochs
+    reset(mbq)
+
+    while hasdata(mbq)
+        [imgA, imgB, label] = next(mbq);
+
+        dlA = dlarray(single(imgA),'SSCB');
+        dlB = dlarray(single(imgB),'SSCB');
+
+        [loss, gradients] = dlfeval(@modelGradients, net, dlA, dlB, label);
+        net = adamupdate(net, gradients, [], [], epoch, learnRate);
+    end
+
+    fprintf('Epoch %d, Loss %.4f\n', epoch, gather(extractdata(loss)));
+end

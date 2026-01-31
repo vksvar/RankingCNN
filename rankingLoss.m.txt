@@ -1,0 +1,8 @@
+function loss = rankingLoss(scoreA, scoreB, label)
+% label = 1 if A more hazy than B
+% label = -1 if B more hazy than A
+
+margin = 1;
+loss = mean(max(0, margin - label .* (scoreA - scoreB)));
+
+end

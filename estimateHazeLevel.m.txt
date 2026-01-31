@@ -1,0 +1,8 @@
+function h = estimateHazeLevel(net, I)
+
+I = im2single(imresize(I,[224 224]));
+dlI = dlarray(I,'SSCB');
+
+h = extractdata(forward(net, dlI));
+
+end
